@@ -6,9 +6,6 @@ environments:
 - name: prod
 plugins:
   extractors:
-  - name: tap-dbt
-    variant: meltanolabs
-    pip_url: tap-dbt
   - name: tap-csv
     variant: meltanolabs
     pip_url: git+https://github.com/MeltanoLabs/tap-csv.git
@@ -30,7 +27,10 @@ plugins:
   utilities:
   - name: dbt-duckdb
     variant: jwills
-    pip_url: dbt-core dbt-duckdb meltano-dbt-ext~=0.5.0 
+    pip_url: meltano-dbt-ext~=0.5.0 dbt-core==1.12.7 dbt-duckdb==1.11.1 dbt-metricflow[dbt-duckdb]==0.16.0
     config:
       path: ${MELTANO_PROJECT_ROOT}/output/CallCenterDB.duckdb
       schema: ''
+    commands:
+        mf:
+          executable: "mf"
