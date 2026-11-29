@@ -42,7 +42,13 @@ def run_sim(day_start: dt) -> CallCenter:
     )
     calls: list[Call] = synthetic_call
 
-    center = CallCenter(env, agents_list=agents, call_list=calls, day_start=day_start_timestamp, day_end=end_timestamp)
+    center = CallCenter(
+        env,
+        agents_list=agents,
+        call_list=calls,
+        day_start=day_start_timestamp,
+        day_end=end_timestamp,
+    )
 
     env.run()
     return center
@@ -54,10 +60,7 @@ def main() -> None:
     format_pattern = "%Y-%m-%d %H:%M:%S"
     day_start: dt = dt.strptime(start_date, format_pattern)
 
-
-    for n in range(0,14):
+    for n in range(0, 14):
         day = day_start + timedelta(n)
         run = run_sim(day)
         run.get_results()
-
-    

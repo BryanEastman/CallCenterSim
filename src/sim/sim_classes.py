@@ -8,9 +8,9 @@ from pathlib import Path
 import os
 import polars as pl
 
-EXPORT_ROOT=Path(str(os.getenv("EXPORT_ROOT")))
-CALL_LOG_PATH= EXPORT_ROOT / 'call_logs'
-STATE_LOG_PATH = EXPORT_ROOT / 'agent_state_logs'
+EXPORT_ROOT = Path(str(os.getenv("EXPORT_ROOT")))
+CALL_LOG_PATH = EXPORT_ROOT / "call_logs"
+STATE_LOG_PATH = EXPORT_ROOT / "agent_state_logs"
 
 
 @dataclass
@@ -18,10 +18,6 @@ class AgentLog:
     agent_id: str
     agent_state: str
     agent_state_time: float
-
-
-# class Logger:
-#     def __init__(self, )
 
 
 class AgentState(Enum):
@@ -53,7 +49,9 @@ class CallCenter:
         self.call_list: list[Call] = call_list
         self.day_start: int = day_start
         self.day_end: int = day_end
-        self.day_string_formatted: str = dt.fromtimestamp(self.day_start).strftime("%y-%m-%d")
+        self.day_string_formatted: str = dt.fromtimestamp(self.day_start).strftime(
+            format="%y-%m-%d"
+        )
 
         # manager lists for active and completed calls
         self.waiting_call_queue: list[Call] = []
@@ -164,13 +162,9 @@ class CallCenter:
             )
             for call in self.completed_calls
         ]
-        
+
         agent_results = [
-            (
-                agent.agent_id,
-                agent.agent_state,
-                agent.agent_state_time
-            )
+            (agent.agent_id, agent.agent_state, agent.agent_state_time)
             for agent in self.agent_state_log
         ]
 
@@ -186,22 +180,18 @@ class CallCenter:
                 "Call Direction",
             ],
             orient="row",
-            infer_schema_length=len(call_results)
+            infer_schema_length=len(call_results),
         )
 
         agent_df = pl.DataFrame(
             agent_results,
-            schema = [
-                "Agent ID"
-                , "Agent State"
-                , "Agent State Timestamp"
-            ],
+            schema=["Agent ID", "Agent State", "Agent State Timestamp"],
             orient="row",
-            infer_schema_length=len(call_results)
+            infer_schema_length=len(call_results),
         )
 
         call_df.write_csv(CALL_LOG_PATH / f"{self.day_string_formatted}_calls.csv")
-        agent_df.write_csv(STATE_LOG_PATH / f"{self.day_string_formatted}_statelog.csv")        
+        agent_df.write_csv(STATE_LOG_PATH / f"{self.day_string_formatted}_statelog.csv")
 
 
 class Agent(simpy.Resource):
