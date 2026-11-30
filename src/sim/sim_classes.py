@@ -76,6 +76,7 @@ class CallCenter:
         yield self.env.timeout(call.handle_time)
 
         call.completed_at_time = self.env.now
+        call.handled_by = agent.agent_id
         agent.busy = False
         self.completed_calls.append(call)
 
@@ -155,6 +156,7 @@ class CallCenter:
                 call.call_id,
                 call.arrival_time,
                 call.handled_at_time,
+                call.handled_by, 
                 call.canceled_at_time,
                 call.completed_at_time,
                 call.state.value,
@@ -174,6 +176,7 @@ class CallCenter:
                 "Call ID",
                 "Arrival Time",
                 "Handled Time",
+                "Handled By",
                 "Canceled Time",
                 "Completed Time",
                 "Call State",
@@ -237,8 +240,9 @@ class Call:
         self.priority = priority
         self.name = None
 
-        # event timestamps
+        # event metadata
         self.handled_at_time: None | float = None
+        self.handled_by: None | str = None
         self.canceled_at_time: None | float = None
         self.completed_at_time: None | float = None
 
