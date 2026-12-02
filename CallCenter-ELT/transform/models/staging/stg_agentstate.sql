@@ -6,4 +6,5 @@ WITH state_log AS (
 )
 
 SELECT *
+    , UUIDV7() AS agent_state_id
 FROM state_log

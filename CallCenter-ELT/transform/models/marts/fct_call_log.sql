@@ -1,7 +1,9 @@
 WITH calls AS (
-    SELECT "call id"
+    SELECT call_log_id 
+        , "call id"
         , "call state"
         , "call direction"
+        , "handled by"
         , arrival_datetime_cst
         , handled_datetime_cst
         , canceled_datetime_cst

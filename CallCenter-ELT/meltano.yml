@@ -28,9 +28,14 @@ plugins:
   - name: dbt-duckdb
     variant: jwills
     pip_url: meltano-dbt-ext~=0.5.0 dbt-core==1.12.7 dbt-duckdb==1.11.1 dbt-metricflow[dbt-duckdb]==0.16.0
+    commands:
+      mf:
+        executable: mf
     config:
       path: ${MELTANO_PROJECT_ROOT}/output/CallCenterDB.duckdb
       schema: ''
-    commands:
-        mf:
-          executable: "mf"
+      target_path: ${MELTANO_PROJECT_ROOT}/transform/target
+jobs:
+- name: elt
+  tasks:
+  - tap-csv target-duckdb dbt-duckdb:build

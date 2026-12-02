@@ -1,5 +1,6 @@
 WITH state_log AS (
-    SELECT "agent id"
+    SELECT agent_state_id 
+        , "agent id"
         , "agent state"
         , state_time_cst
         , DATE_TRUNC('hour', state_time_cst) state_hour_cst
