@@ -4,7 +4,4 @@ sources:
       schema: bronze
       tables:
         - name: calls
-          # columns:
-            # - name: Call ID
-              # data_tests: [not_null]
         - name: state log

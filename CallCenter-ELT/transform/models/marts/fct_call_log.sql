@@ -10,13 +10,13 @@ WITH calls AS (
         , completed_datetime_cst
         , DATE_TRUNC('hour', arrival_datetime_cst) arrival_hour_cst
         , DATE_TRUNC('day', arrival_datetime_cst) arrival_day_cst
-    FROM {{ source ('silver', 'stg_calls') }} 
+    FROM {{ ref('stg_calls') }} 
 )
 
 , calendar AS (
     SELECT date
         , weekday_name
-    FROM {{ source('silver', 'stg_calendar') }}
+    FROM {{ ref('stg_calendar') }}
 )
 
 SELECT *

@@ -5,13 +5,13 @@ WITH state_log AS (
         , state_time_cst
         , DATE_TRUNC('hour', state_time_cst) state_hour_cst
         , DATE_TRUNC('day', state_time_cst) state_day_cst
-    FROM {{ source('silver', 'stg_agentstate')}}
+    FROM {{ ref('stg_agentstate') }}
 )
 
 , calendar AS (
     SELECT date
         , weekday_name
-    FROM {{ source('silver', 'stg_calendar') }}
+    FROM {{ ref('stg_calendar') }}
 )
 
 SELECT *

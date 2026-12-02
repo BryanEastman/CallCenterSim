@@ -1,0 +1,11 @@
+version: 2
+models: 
+  - name: fct_call_log
+    description: Call log fact table, one row per call
+    columns: 
+      - name: call_log_id
+        data_tests: [unique, not_null]
+  - name: fct_agent_state_log
+    columns:
+      - name: agent_state_id
+        data_tests: [unique, not_null]

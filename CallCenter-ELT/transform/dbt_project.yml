@@ -12,7 +12,7 @@ analysis-paths:
 - analysis
 test-paths:
 - tests
-seed-paths:
+seed-paths: # not needed, consider pointing generator here?
 - data
 macro-paths:
 - macros
