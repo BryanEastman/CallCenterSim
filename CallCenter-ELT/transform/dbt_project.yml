@@ -22,7 +22,7 @@ target-path: target
 log-path: logs
 packages-install-path: dbt_packages
 clean-targets:
-- target
+# - target
 - dbt_packages
 - logs
 

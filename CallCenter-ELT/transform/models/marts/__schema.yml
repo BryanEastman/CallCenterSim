@@ -1,11 +1,42 @@
 version: 2
 models: 
+# call log model
   - name: fct_call_log
     description: Call log fact table, one row per call
+    semantic_model:
+      enabled: true
+    agg_time_dimension: arrival_day_cst
     columns: 
       - name: call_log_id
+        entity:
+          type: primary
         data_tests: [unique, not_null]
+      - name: handled by
+        entity:
+          type: foreign
+          name: handling_agent
+      - name: arrival_day_cst
+        granularity: day
+        dimension: 
+          type: time
+      - name: call direction
+        dimension:
+          type: categorical
+          name: call_direction
+      - name: weekday_name
+        dimension: 
+          type: categorical
+    metrics:
+      - name: call_count
+        description: Total calls
+        type: simple
+        agg: count
+        expr: call_log_id
+
+# state log model          
   - name: fct_agent_state_log
     columns:
       - name: agent_state_id
         data_tests: [unique, not_null]
+
+ 
