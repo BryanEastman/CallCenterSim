@@ -7,36 +7,72 @@ models:
       enabled: true
     agg_time_dimension: arrival_day_cst
     columns: 
+    # PK and FK
       - name: call_log_id
         entity:
           type: primary
         data_tests: [unique, not_null]
-      - name: handled by
+      - name: handled_by
         entity:
           type: foreign
           name: handling_agent
+      # Agg Date Col needs grain and time type
       - name: arrival_day_cst
         granularity: day
         dimension: 
           type: time
-      - name: call direction
+      - name: call_direction
         dimension:
           type: categorical
-          name: call_direction
-      - name: weekday_name
+      - name: call_state
         dimension: 
-          type: categorical
+          type: categorical        
+    # simple metrics defined on gold model
     metrics:
-      - name: call_count
-        description: Total calls
+      - name: count_calls
+        description: Count of all calls
         type: simple
+        label: Total Calls
         agg: count
         expr: call_log_id
+      - name: abandoned_calls
+        description: Inbound Calls that hung up before being answered
+        type: simple
+        label: Abandoned Calls
+        agg: count
+        expr: call_log_id
+        filter: call_state = 'canceled' AND call_direction = 'inbound'
 
 # state log model          
   - name: fct_agent_state_log
+    description: A log of each agent's schedule throughout the day.
+    semantic_model: 
+      enabled: true
+    agg_time_dimension: state_day_cst
     columns:
+    # PK and FK
       - name: agent_state_id
+        entity:
+          type: primary
         data_tests: [unique, not_null]
-
+    # Agg Date Col needs grain and time type
+      - name: state_day_cst
+        granularity: day
+        dimension:
+          type: time
+    # Dimensions for Grouping
+      - name: agent_state
+        dimension:
+          type: categorical
+      - name: agent_id
+        dimension:
+          type: categorical
+    # Simple Metrics
+    metrics:
+      - name: count_agents
+        description: count of agents in interval
+        type: simple
+        label: Total agents
+        agg: count_distinct
+        expr: agent_id
  

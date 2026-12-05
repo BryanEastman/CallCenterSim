@@ -1,9 +1,9 @@
 WITH calls AS (
     SELECT call_log_id 
-        , "call id"
-        , "call state"
-        , "call direction"
-        , "handled by"
+        , call_id
+        , call_state
+        , call_direction
+        , handled_by
         , arrival_datetime_cst
         , handled_datetime_cst
         , canceled_datetime_cst
@@ -13,12 +13,5 @@ WITH calls AS (
     FROM {{ ref('stg_calls') }} 
 )
 
-, calendar AS (
-    SELECT date
-        , weekday_name
-    FROM {{ ref('stg_calendar') }}
-)
-
 SELECT *
 FROM calls c 
-    LEFT JOIN calendar cal ON cal.date = c.arrival_day_cst

@@ -2,8 +2,23 @@ models:
   - name: stg_calendar
     description: daily calendar for 2026 with weekday, quarter, and month detail
     time_spine:
-      standard_granularity_column: date 
+      standard_granularity_column: day_hour      
     columns:
-      - name: date
+      - name: day_hour
         description: The base date column for daily granularity
+        granularity: hour
+      - name: date
+        description: Date at day grain
         granularity: day
+      - name: date_week
+        description: Date at week grain
+        granularity: week
+      - name: date_month
+        description: Date at month grain
+        granularity: month
+      - name: date_quarter
+        description: Date at quarter grain
+        granularity: quarter
+      - name: date_year
+        description: Date at year grain
+        granularity: year

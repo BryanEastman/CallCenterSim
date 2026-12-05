@@ -1,6 +1,6 @@
 WITH state_log AS (
-    SELECT "agent id"
-        , "agent state"
+    SELECT "agent id" agent_id
+        , LOWER("agent state") agent_state
         , TO_TIMESTAMP("agent state timestamp"::BIGINT) state_time_cst
     FROM {{ source('bronze', 'state log') }}
 )
