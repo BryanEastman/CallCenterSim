@@ -43,7 +43,7 @@ def generate_call_data(
             env,
             call_id=f"gen_ib_{n}",
             arrival_time=max(1, int(rng.normal(loc=day_mid, scale=day_len / 4)))
-            + date_start,
+            + tcpa_start,
             handle_time=int(rng.gamma(shape=2, scale=180)),
             patience=int(rng.gamma(shape=1, scale=20)),
         )
