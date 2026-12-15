@@ -84,7 +84,7 @@ models:
     # Simple Metrics
     metrics:
       - name: count_agents
-        description: count of agents in interval
+        description: Count of agents in interval
         type: simple
         label: Total agents
         agg: count_distinct
