@@ -19,6 +19,23 @@ class AgentLog:
     agent_state: str
     agent_state_time: float
 
+# call reasons to map eligible agent skills, with associated weights
+class QueueSkills(Enum):
+    COFFEE = ('coffee', 7)
+    TEA = ('tea', 5)
+    BURGER = ('burger', 2)
+    HOTDOG = ('hotdog', 2)
+    FOIEGRAS = ('foie gras', 1)
+
+    def __init__(self, queuename, weight):
+        self.queuename = queuename
+        self.weight = weight
+
+    # convenience function to dynamically weight queues with relative probs
+    @property
+    def queue_prob(self):
+        return self.weight / sum([q.value[1] for q in QueueSkills])
+
 
 class AgentState(Enum):
     AVAILABLE = "available"
@@ -203,12 +220,14 @@ class Agent(simpy.Resource):
         agent_id: str,
         env: simpy.Environment,
         schedule: list[tuple[AgentState, int]],
+        # skills: dict
     ):
         self.agent_id = agent_id
         self.env: simpy.Environment = env
         self._state: AgentState = AgentState.OFFLINE
         self.state_start: float = 0
         self.schedule: list[tuple[AgentState, int]] = schedule
+        # self.skills = skills
         self.busy = False
 
     @property
